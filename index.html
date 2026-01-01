@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Gift 2026</title>
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            overflow: hidden;
+            font-family: 'Georgia', serif;
+            display: flex; justify-content: center; align-items: center; height: 100vh;
+        }
+
+        .hearts-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+        .floating-heart { position: absolute; color: rgba(255, 0, 0, 0.5); animation: float 8s linear infinite; }
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        #main-heart { font-size: 200px; cursor: pointer; filter: drop-shadow(0 0 30px red); z-index: 10; }
+        .piece { position: absolute; font-size: 90px; cursor: pointer; filter: drop-shadow(0 0 15px #ff1493); }
+
+        .message-box {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            color: #FF1493; font-weight: bold; font-size: 2.5rem; text-align: center;
+            display: none; width: 90%; z-index: 20;
+            text-shadow: 0 0 20px #ffffff, 0 0 30px #ff69b4; animation: blink 0.8s infinite alternate;
+        }
+
+        #final-gift { display: none; font-size: 180px; cursor: pointer; animation: jump 0.5s infinite alternate; }
+        
+        .final-text {
+            display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            font-size: 4rem; color: #ff0000; text-shadow: 0 0 25px #ff0000; text-align: center;
+            font-weight: bold; width: 100%; z-index: 30; cursor: pointer;
+        }
+
+        /* Last Screen Photo Style */
+        #last-photo-container {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 50; justify-content: center; align-items: center;
+            flex-direction: column;
+        }
+        #last-photo-container img {
+            max-width: 90%; max-height: 80%; border: 5px solid #fff; border-radius: 15px;
+            box-shadow: 0 0 30px #ff69b4;
+        }
+        #last-photo-container p { color: white; margin-top: 20px; font-size: 1.5rem; }
+
+        @keyframes blink { from { opacity: 0.6; transform: translate(-50%, -50%) scale(0.95); } to { opacity: 1; transform: translate(-50%, -50%) scale(1.05); } }
+        @keyframes jump { from { transform: translateY(0); } to { transform: translateY(-40px); } }
+    </style>
+</head>
+<body>
+
+<div class="hearts-bg" id="hearts-bg"></div>
+
+<audio id="bg-music" loop>
+    <source src="YOUR_AUDIO_URL" type="audio/mpeg">
+</audio>
+
+<div id="main-heart">❤️</div>
+<div id="pieces-container" style="display:none; width: 100%; height: 100%;"></div>
+<div id="message-display" class="message-box"></div>
+<div id="final-gift">🎁</div>
+<div id="final-text" class="final-text">HAPPY NEW YEAR 2026</div>
+<div id="thank-you" class="final-text">Thank you for staying with me</div>
+
+<div id="last-photo-container">
+    <img src="YOUR_IMAGE_URL" alt="Special Memory">
+    <p>Forever 💖</p>
+</div>
+
+<script>
+    const music = document.getElementById('bg-music');
+    const mainHeart = document.getElementById('main-heart');
+    const container = document.getElementById('pieces-container');
+    const msgDisplay = document.getElementById('message-display');
+    const finalGift = document.getElementById('final-gift');
+    const finalText = document.getElementById('final-text');
+    const thankYou = document.getElementById('thank-you');
+    const lastScreen = document.getElementById('last-photo-container');
+
+    for (let i = 0; i < 25; i++) {
+        const h = document.createElement('div');
+        h.className = 'floating-heart'; h.innerHTML = '❤️';
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.fontSize = (Math.random() * 30 + 15) + 'px';
+        h.style.animationDelay = Math.random() * 8 + 's';
+        document.getElementById('hearts-bg').appendChild(h);
+    }
+
+    const messages = [
+        "you are the one and only in my life",
+        "you played very important role in my life",
+        "you are the happiness of my life",
+        "You are the only one whom I meet in this year and bring a change in my life",
+        "I will not forget you in any time period",
+        "Hope you will stay with me in 2026",
+        "If I lost you then it will be my last friendship"
+    ];
+
+    const positions = [{t:15,l:15},{t:15,l:75},{t:45,l:10},{t:45,l:85},{t:75,l:20},{t:75,l:75},{t:5,l:45}];
+    let currentStep = 0;
+
+    mainHeart.onclick = () => {
+        music.play();
+        mainHeart.style.display = 'none';
+        container.style.display = 'block';
+        showNextHeart();
+    };
+
+    function showNextHeart() {
+        if (currentStep < messages.length) {
+            const piece = document.createElement('div');
+            piece.className = 'piece'; piece.innerHTML = "💖";
+            piece.style.top = positions[currentStep].t + "%";
+            piece.style.left = positions[currentStep].l + "%";
+            piece.onclick = () => {
+                piece.style.display = 'none';
+                msgDisplay.innerHTML = messages[currentStep];
+                msgDisplay.style.display = 'block';
+                setTimeout(() => {
+                    msgDisplay.style.display = 'none';
+                    currentStep++;
+                    if (currentStep < messages.length) showNextHeart();
+                    else showFinalSequence();
+                }, 5000);
+            };
+            container.appendChild(piece);
+        }
+    }
+
+    function showFinalSequence() {
+        container.style.display = 'none';
+        finalGift.style.display = 'block';
+    }
+
+    finalGift.onclick = () => {
+        finalGift.style.display = 'none';
+        finalText.style.display = 'block';
+        setTimeout(() => {
+            finalText.style.display = 'none';
+            thankYou.style.display = 'block';
+        }, 5000);
+    };
+
+    thankYou.onclick = () => {
+        thankYou.style.display = 'none';
+        lastScreen.style.display = 'flex'; // Photo shows up here
+    };
+</script>
+</body>
+</html>
